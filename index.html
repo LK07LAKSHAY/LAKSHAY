@@ -29,7 +29,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
 #end button svg{display:block}
 #end button{width:48px;height:48px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:#eef0ff}
 #end button:active{transform:scale(.92)}
-#toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 88px);opacity:0;transition:opacity .3s;pointer-events:none}
+#toast{z-index:1;position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 88px);opacity:0;transition:opacity .3s;pointer-events:none}
 #btn{position:fixed;inset:0;border:0;background:none;color:inherit;font:inherit;font-size:1.4rem;cursor:pointer}
 #space,#card{position:fixed;inset:0}
 #space[hidden],#card[hidden]{display:none}
@@ -47,15 +47,39 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
 #space .m{position:static;width:auto;height:56px;margin:0;padding:0;justify-content:center;border:1px solid #ffd24a55;border-radius:14px;font-size:15px}
 #space .m::before{display:none}
 #card p{width:100%;border:1px solid #ffd24a33;border-radius:14px;padding:16px;margin-bottom:16px}
-#disc{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
-#disc[hidden]{display:none}
-#cd{width:min(70vw,45vh,320px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#070a18 0 8%,#cfd8f5 8.5% 14%,#6f8fd8 14.5% 17%,transparent 17.5%),repeating-radial-gradient(circle,#fff0 0 3px,#0003 3px 4px),conic-gradient(from 0deg,#1c3f9e,#5b8cff,#1c3f9e,#a9c4ff,#1c3f9e,#4f7de8,#1c3f9e,#8fb2ff,#1c3f9e);box-shadow:0 0 40px #4f8cff66;animation:spin 1.6s linear infinite paused}
+#disc,#list{position:fixed;inset:0;background:#17171a;color:#fff;font-family:system-ui,sans-serif;font-weight:400;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column}
+#disc[hidden],#list[hidden]{display:none}
+.round{width:52px;height:52px;flex:none;border:0;padding:0;border-radius:50%;background:#2b2b2f;color:#fff;display:grid;place-items:center;cursor:pointer}
+.round:active{transform:scale(.92)}
+.round svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.round .solid{fill:currentColor}
+.round[aria-pressed=true]{background:#a8c7ee;color:#17171a}
+.bar{display:flex;align-items:center;gap:20px;width:min(100%,520px);margin:0 auto}
+.bar .first{margin-right:auto}
+#songs{flex:1;min-height:0;width:min(100%,520px);margin:12px auto 0;overflow-y:auto;touch-action:pan-y}
+.row{display:flex;align-items:center;gap:8px;border-bottom:1px solid #3a3a3e}
+.row button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.row .title{flex:1;min-width:0;text-align:left;font-size:1.15rem;line-height:1.5;padding:22px 0}
+.row .more{width:40px;height:56px;color:#9a9a9e;font-size:1.5rem}
+.row.on{color:#a8c7ee}
+.eq{display:none;gap:3px;align-items:flex-end;height:16px}
+.eq i{width:4px;height:100%;background:#a8c7ee;border-radius:2px;transform-origin:bottom;animation:eq .8s ease-in-out infinite alternate paused}
+.eq i:nth-child(2){animation-delay:-.5s}
+.eq i:nth-child(3){animation-delay:-.25s}
+.row.on .eq{display:flex}
+#list.playing .eq i{animation-play-state:running}
+@keyframes eq{from{transform:scaleY(.25)}}
+#disc{align-items:center}
+#stage{flex:1;min-height:0;display:flex;align-items:center}
+#cd{width:min(74vw,42vh,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#17171a 0 4%,#a8c7ee 4.5% 17%,#17171a 17.5% 19%,transparent 19.5%),repeating-radial-gradient(circle,#0e0e10 0 2px,#232327 2px 4px);box-shadow:0 18px 50px #000a;position:relative;animation:spin 3s linear infinite paused}
+#cd::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff0,#ffffff22 45deg,#fff0 90deg 180deg,#ffffff22 225deg,#fff0 270deg)}
 #disc.playing #cd{animation-play-state:running}
 @keyframes spin{to{transform:rotate(360deg)}}
-#disc div{display:flex;gap:32px}
-#disc button{width:56px;height:56px;border:0;background:none;color:#eef0ff;font-size:1.8rem;cursor:pointer}
-#seek{width:min(80vw,320px);height:32px;accent-color:#5b8cff;touch-action:none;cursor:pointer}
-#name{font-size:1.2rem;padding:0 24px}
+#name{width:min(100%,360px);font-size:1.3rem;line-height:1.5;margin-bottom:12px}
+#seek{width:min(100%,360px);height:32px;accent-color:#a8c7ee;touch-action:none;cursor:pointer}
+.time{display:flex;justify-content:space-between;width:min(100%,360px);color:#9a9a9e;font-size:.85rem;margin-bottom:20px}
+.ctrl{display:flex;align-items:center;gap:32px;margin-bottom:12px}
+#pp{width:72px;height:72px}
 @keyframes in{from{opacity:0;transform:scale(.85)}}
 #cal{position:fixed;inset:0}
 #cal[hidden]{display:none}
@@ -91,7 +115,8 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
 <div id="end" hidden><button id="again" aria-label="Play again" title="Play again"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11C4.5 7 8 6 12 6s6 .5 8 2.5"/><path d="M17 3.5q1 3.500 3.5 5-3 .5-5 2.500"/><path d="M20 13c-.5 4-4 5-8 5s-6-.5-8-2.500"/><path d="M7 20.500q-1-3.500-3.500-5 3-.5 5-2.500"/></svg></button><button id="read" aria-label="All quotes" title="All quotes"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.500h4c1.500 0 6.500 5 6.500 7v7c0 4-2 5-7.500 5s-7.500-1-7.500-5v-9c0-4 1.500-5 4.500-5z"/><path d="M13 3c1 2-.5 6 1 6.500s4-.5 5 .5"/><path d="M8 12.500q2-1.500 4 0t4 0M8 16.500q2-1.500 4 0t4 0"/></svg></button><button id="calendar" aria-label="2027 calendar" title="2027 calendar"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10.5h18M8 15h.01M12 15h.01M16 15h.01"/></svg></button><button id="music" aria-label="Music" title="Music"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 10.500Q13 10 15.400 6.500M8.600 13.500Q13 14 15.400 17.500"/></svg></button></div>
 <div id="space" hidden><button id="back" aria-label="Back" title="Back">✕</button><div id="card" hidden></div></div>
 <div id="cal" hidden><div id="months"></div><nav><button id="prev" aria-label="Previous month">‹</button><button id="shut" aria-label="Back">✕</button><button id="next" aria-label="Next month">›</button></nav></div>
-<div id="disc" hidden><div id="cd" aria-hidden="true"></div><p id="name" role="status"></p><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Song position"><div><button id="back1" aria-label="Previous track">⏮︎</button><button id="pp" aria-label="Play or pause">▶︎</button><button id="fwd1" aria-label="Next track">⏭︎</button></div><button id="out" aria-label="Back">✕</button></div>
+<div id="list" hidden><div class="bar"><button class="round first" id="lx" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="round" id="shuf" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c5 0 7-10 12-10h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button><button class="round" id="all" aria-label="Play or pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M8 5l11 7-11 7z"/></svg></button></div><div id="songs"></div></div>
+<div id="disc" hidden><div class="bar"><button class="round first" id="out" aria-label="Back to list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div><div id="stage"><div id="cd" aria-hidden="true"></div></div><p id="name" role="status"></p><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Song position"><div class="time"><span id="cur">0:00</span><span id="dur">0:00</span></div><div class="ctrl"><button class="round" id="back1" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M19 5L9 12l10 7z"/><path d="M5 5v14"/></svg></button><button class="round" id="pp" aria-label="Play or pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M8 5l11 7-11 7z"/></svg></button><button class="round" id="fwd1" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M5 5l10 7-10 7z"/><path d="M19 5v14"/></svg></button></div></div>
 <div id="toast" role="status"></div>
 <script>
 const $=q=>document.querySelector(q),cv=$('canvas'),x=cv.getContext('2d');
@@ -302,7 +327,7 @@ async function intro(){
   target=.5;await sleep(2200);
   await tween(form,{t:1},4200);
   await sleep(2000);
-  setYear('2027');turnYear();
+  setYear('2027');
   await tween(form,{m:1},3200);
   await sleep(2200);
   await tween(form,{t:0},2400);target=.1;
@@ -319,16 +344,16 @@ async function grow(i){
   target=.04;
 }
 // Tap and hold pauses the current line; a quick tap still moves on
-let reading=false,held=false,holdTimer,ateTap=false;
+let reading=false,heldSong=false,held=false,holdTimer,ateTap=false;
 const running=()=>$('#line').getAnimations({subtree:true});
 function release(){
   clearTimeout(holdTimer);
   if(!held)return;
-  held=false;if(AC)AC.resume();running().forEach(a=>a.playState=='paused'&&a.play());
+  held=false;if(heldSong)playTheme();running().forEach(a=>a.playState=='paused'&&a.play());
 }
 addEventListener('pointerdown',e=>{
   ateTap=false;clearTimeout(holdTimer);
-  if(reading&&!e.target.closest('#dots'))holdTimer=setTimeout(()=>{held=ateTap=true;if(AC)AC.suspend();running().forEach(a=>a.playState=='running'&&a.pause())},350);
+  if(reading&&!e.target.closest('#dots'))holdTimer=setTimeout(()=>{held=ateTap=true;heldSong=!theme.paused;theme.pause();running().forEach(a=>a.playState=='running'&&a.pause())},350);
 });
 addEventListener('pointerup',release);
 addEventListener('pointercancel',release);
@@ -378,111 +403,13 @@ async function lines(){
   reading=false;release();dots.hidden=true;box.replaceChildren();
 }
 
-// ===== Synth piano (no audio files, all made in the browser) =====
-let AC=null,master=null,verb=null,bgTimer=null;
-function initAudio(){
-  if(AC){if(AC.state==='suspended')AC.resume();return}
-  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-  AC=new C();master=AC.createGain();master.gain.value=.7;
-  // simple reverb from decaying noise
-  const len=AC.sampleRate*2.6,buf=AC.createBuffer(2,len,AC.sampleRate);
-  for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
-  verb=AC.createConvolver();verb.buffer=buf;
-  const wet=AC.createGain();wet.gain.value=.38;
-  const comp=AC.createDynamicsCompressor();comp.connect(AC.destination);
-  master.connect(comp);master.connect(verb);verb.connect(wet);wet.connect(comp);
-}
-const hz=m=>440*Math.pow(2,(m-69)/12);
-// one soft piano-like note: a few harmonics with a quick attack and long decay
-function note(m,t,dur,vol){
-  if(!AC)return;
-  const f=hz(m),g=AC.createGain();
-  g.gain.setValueAtTime(0,t);
-  g.gain.linearRampToValueAtTime(vol,t+.012);
-  g.gain.exponentialRampToValueAtTime(vol*.35,t+.25);
-  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(5000,f*7);
-  g.connect(lp);lp.connect(bus||master);
-  [[1,1],[2,.38],[3,.14],[4,.06]].forEach(([k,a])=>{
-    const o=AC.createOscillator(),og=AC.createGain();
-    o.type='sine';o.frequency.value=f*k;og.gain.value=a;
-    o.connect(og);og.connect(g);o.start(t);o.stop(t+dur+.1);
-  });
-}
-// Three-part score: flowing (quotes), cinematic lift (Happy New Year), broad ending
-let bus=null,buildTimer;
-// each row: bass, rolling left-hand notes, melody (Am9, Fmaj7, Cadd9, Gsus)
-const VERSE=[[33,[52,57,59,60],[72,71]],[29,[48,53,57,64],[69,72]],[36,[55,60,62,64],[74,76]],[31,[50,55,60,62],[74,71]]];
-const JOY=[[36,[55,60,64,67],[76,79]],[31,[50,55,59,62],[74,79]],[33,[52,57,60,64],[76,81]],[29,[53,57,60,65],[81,79]]];
-// flowing sixths: low bass, a smooth rolling line, a slow two-note melody
-function calmBar(t,n){
-  const [root,arp,mel]=VERSE[n%4],b=60/72;
-  note(root,t,4.5,.14);note(root+12,t,4,.07);
-  [0,1,2,3,2,1,2,3].forEach((i,k)=>note(arp[i],t+k*b/2,2.2,k%4?.045:.06));
-  note(mel[0],t+b,3,.085);note(mel[1],t+3*b,2.6,.065);
-}
-// New Year theme: driving octaves, punchy chords, a soaring melody
-function joyBar(t,n){
-  const [root,arp,mel]=JOY[n%4],b=60/112;
-  for(let k=0;k<8;k++)note(root+(k%2?12:0),t+k*b/2,.7,k%2?.07:.12);
-  [0,1.5,3].forEach(k=>arp.forEach(m=>note(m,t+k*b,1.1,.06)));
-  for(let k=0;k<16;k++)note(arp[k%4]+12,t+k*b/4,.5,.028);
-  [[0,mel[0]],[1.5,mel[1]],[2.5,mel[0]+(n%4===3?5:0)]].forEach(([k,m])=>{note(m,t+k*b,1.8,.11);note(m-12,t+k*b,1.8,.055)});
-}
-// stop the loop and fade out any notes already queued
-function stopBg(){
-  clearInterval(bgTimer);clearInterval(buildTimer);
-  if(!bus)return;
-  const t=AC.currentTime,old=bus;bus=null;
-  old.gain.setValueAtTime(1,t);old.gain.linearRampToValueAtTime(0,t+.8);
-  setTimeout(()=>old.disconnect(),1000);
-}
-function loop(bar,secs){
-  stopBg();initAudio();if(!AC)return;
-  bus=AC.createGain();bus.connect(master);
-  let n=0,at=AC.currentTime;
-  const next=()=>{if(AC.currentTime>=at){bar(AC.currentTime+.05,n++);at+=secs;if(at<AC.currentTime)at=AC.currentTime+secs}};
-  next();bgTimer=setInterval(next,50);
-}
-const startBg=()=>loop(calmBar,4*60/72);
-const startJoy=()=>loop(joyBar,4*60/112);
-// ending: F, then G, resolving to a wide C that rings out
-function playEnding(){
-  stopBg();if(!AC)return;
-  bus=AC.createGain();bus.connect(master);
-  const t=AC.currentTime+.3;
-  [29,41,57,60,64,69].forEach((m,i)=>note(m,t+i*.11,4,.085));
-  [31,43,55,60,62,74].forEach((m,i)=>note(m,t+2.8+i*.11,4,.08));
-  [24,36,55,62,64,67,76].forEach((m,i)=>note(m,t+5.6+i*.16,6,.085));
-}
-// a fresh output, so earlier notes can fade away on their own
-function fresh(){stopBg();initAudio();if(!AC)return false;bus=AC.createGain();bus.connect(master);return true}
-// intro (2026): open suspended chords, no steady beat, like a clock winding down
-function introBar(t,n){
-  [38,50,57,64].forEach((m,i)=>note(m,t+i*.3,4.5,.075));
-  [[86,81],[83,76]][n%2].forEach((m,i)=>note(m,t+1.6+i*(1+n*.25),2.6,.05));
-}
-const startIntro=()=>loop(introBar,4.2);
-// 2026 turns into 2027: one rising note at a time, getting brighter
-function turnYear(){
-  if(!fresh())return;const t=AC.currentTime+.05;
-  [45,52,57,61,64,69,73,76,81].forEach((m,i)=>note(m,t+i*.36,3.2,.05+i*.007));
-}
-// build into Happy New Year, then start the big theme
-function startBuild(){
-  if(!fresh())return;const t=AC.currentTime+.05;
-  let at=0;
-  for(let i=0;i<14;i++){note(43+(i%2?12:0),t+at,.7,.05+i*.007);note([62,67,71,74][i%4]+(i>7?12:0),t+at,.8,.03+i*.005);at+=.3-i*.012}
-  const end=t+at;buildTimer=setInterval(()=>{if(AC.currentTime>=end)startJoy()},50);
-}
-// slope down: chords spaced further apart and softer each time
-function slopeDown(){
-  if(!fresh())return;const t=AC.currentTime+.05;
-  [[0,[41,57,60,65,81]],[1.2,[40,55,60,67,79]],[2.8,[38,53,57,65,77]],[4.7,[43,55,60,62,74]]].forEach(([d,c],k)=>c.forEach((m,i)=>note(m,t+d+i*.07*(k+1),3.5,.085-k*.017)));
-}
-// ===== end audio =====
+// ===== Theme song: a separate file kept next to this page =====
+const theme=new Audio(encodeURI('Happy New Year Instrumental - ABBAMP3_160K.mp3'));
+theme.preload='auto';
+const playTheme=()=>theme.play().catch(()=>{});
+theme.onerror=()=>toast('Theme song file not found');
 async function play(skipIntro){
-  skipIntro||calm?startBg():startIntro();
+  theme.currentTime=0;playTheme();
   $('#btn').hidden=true;$('#end').hidden=true;$('#toast').style.opacity=0;
   document.getAnimations().forEach(a=>a.cancel());
   SPD=1;comet.on=false;nodes=[];cam={x:0,y:0};trail.a=1;portal={s:0,a:0};icons=false;space.k=1;form.t=0;greeting=false;warm.k=0;sign.k=0;sign.f=0;document.body.style.background='';sky.a=0;
@@ -490,20 +417,17 @@ async function play(skipIntro){
     if(!calm)await intro();
     await toStar();
   }else{nodes=[];target=.05}
-  if(!skipIntro&&!calm)startBg();
   await lines();
   SPD=1;
-  startBuild();
   await tween(trail,{a:0},1200);nodes=[];
   cam={x:0,y:0};trail.a=1;showGreeting();tween(sky,{a:1},2500);
   await tween(form,{t:1},3500);
   await tween(warm,{k:1},1500);
   await sleep(5000);
   // Every star gathers into the closing design on an empty black sky
-  document.body.style.background='#000';slopeDown();
+  document.body.style.background='#000';
   await Promise.all([tween(sign,{k:1},5000),tween(warm,{k:0},1500)]);
   await sleep(1500);
-  playEnding();
   await tween(sign,{f:1},2500,true);
   await sleep(800);
   $('#end').hidden=false;
@@ -551,7 +475,7 @@ function openSpace(){
     d.onclick=()=>{d.classList.add('seen');const c=$('#card');c.innerHTML=`<div><h2>${names[k]}</h2>${list.split('|').map(q=>`<p>${q}</p>`).join('')}</div>`;c.hidden=false;c.scrollTop=0};
     box.insertBefore(d,$('#back'));return d;
   });
-  box.hidden=false;cv.style.opacity=0;startBg();
+  box.hidden=false;cv.style.opacity=0;
   floating=requestAnimationFrame(function drift(t){
     dots.forEach((d,k)=>{
       // a zigzag running from JAN at the top down to DEC at the bottom
@@ -562,7 +486,7 @@ function openSpace(){
   });
 }
 function closeSpace(){
-  cancelAnimationFrame(floating);chain=[];cv.style.opacity=1;stopBg();
+  cancelAnimationFrame(floating);chain=[];cv.style.opacity=1;
   $('#space').hidden=true;$('#card').hidden=true;
   sign.k=1;sign.f=1;sky.a=1;$('#end').hidden=false;
 }
@@ -589,33 +513,57 @@ $('#shut').onclick=()=>{$('#cal').hidden=true;cv.style.opacity=1;sign.k=1;sign.f
 // Music: 1.mp3 to 12.mp3, stored next to this page
 const TRACKS=12,song=new Audio();
 const SONGS=['Ambarsariya','Ae Ajnabi','Rangdaari','Bairan','Bolna Halke Halke','Dil Haara','Parwaaz','Itna Na Mujhse Tu Pyar Badha','Kal Chaudhvin Ki Raat','Maati','Main Singer Khandani','Tum Se Tum Tak'];
-let track=1;
+let track=0,shuffle=false; // track 0: nothing chosen yet
+const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M8 5l11 7-11 7z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>'};
+const rows=SONGS.map((name,k)=>{
+  const row=document.createElement('div');row.className='row';
+  row.innerHTML='<button class="title"></button><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><button class="more">⋮</button>';
+  const [title,,more]=row.children;
+  title.textContent=name;more.setAttribute('aria-label','Open player for '+name);
+  // first tap plays the song, tapping the playing one opens the disc
+  title.onclick=()=>track===k+1?openDisc():load(k+1);
+  more.onclick=()=>{if(track!==k+1)load(k+1);openDisc()};
+  return row;
+});
+$('#songs').replaceChildren(...rows);
 function load(n){
   track=(n-1+TRACKS)%TRACKS+1;song.src=track+'.mp3';
-  $('#cd').style.filter='hue-rotate('+(track-1)*30+'deg)'; // a different colour per track
-  $('#name').textContent=track+'. '+SONGS[track-1];
-  $('#seek').style.accentColor='hsl('+(222+(track-1)*30)%360+',90%,65%)'; // slider matches the CD
+  rows.forEach((r,k)=>r.classList.toggle('on',k===track-1));
+  $('#name').textContent=SONGS[track-1];
   song.play().catch(()=>{});
 }
-song.onplaying=()=>{$('#disc').classList.add('playing');$('#pp').textContent='⏸\uFE0E'};
-song.onpause=song.onwaiting=()=>{$('#disc').classList.remove('playing');$('#pp').textContent='▶\uFE0E'};
-song.onended=()=>load(track+1);
-song.onerror=()=>$('#disc').classList.remove('playing');
+const other=()=>(track-1+1+Math.floor(Math.random()*(TRACKS-1)))%TRACKS+1; // any song but this one
+const nextTrack=()=>load(shuffle?other():track+1);
+function openDisc(){$('#list').hidden=true;$('#disc').hidden=false}
+const toggle=()=>!track?load(shuffle?other():1):song.paused?song.play().catch(()=>{}):song.pause();
+function state(on){
+  $('#disc').classList.toggle('playing',on);$('#list').classList.toggle('playing',on);
+  $('#pp').innerHTML=$('#all').innerHTML=on?ICON.pause:ICON.play;
+}
+song.onplaying=()=>state(true);
+song.onpause=song.onwaiting=()=>state(false);
+song.onended=nextTrack;
+song.onerror=()=>{state(false);toast(track+'.mp3 not found')};
 // slide through the song
-const seek=$('#seek');
-song.ontimeupdate=()=>{if(song.duration)seek.value=song.currentTime/song.duration*1000};
-song.onemptied=()=>seek.value=0;
+const seek=$('#seek'),mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+song.ontimeupdate=()=>{$('#cur').textContent=mmss(song.currentTime);if(song.duration)seek.value=song.currentTime/song.duration*1000};
+song.onloadedmetadata=()=>$('#dur').textContent=mmss(song.duration);
+song.onemptied=()=>{seek.value=0;$('#cur').textContent=$('#dur').textContent='0:00'};
 seek.oninput=()=>{if(song.duration)song.currentTime=seek.value/1000*song.duration};
 $('#disc').onclick=e=>e.stopPropagation();
-$('#pp').onclick=()=>song.paused?song.play().catch(()=>{}):song.pause();
+$('#pp').onclick=$('#all').onclick=toggle;
+$('#shuf').onclick=()=>{shuffle=!shuffle;$('#shuf').setAttribute('aria-pressed',shuffle);if(shuffle)load(other())};
 $('#back1').onclick=()=>load(track-1);
-$('#fwd1').onclick=()=>load(track+1);
+$('#fwd1').onclick=nextTrack;
+let resumeTheme=false;
 $('#music').onclick=()=>{
   $('#end').hidden=true;$('#toast').style.opacity=0;
   sign.k=0;sign.f=0;form.t=0;greeting=false;warm.k=0;sky.a=1;target=.03;
-  stopBg();cv.style.opacity=0;$('#disc').hidden=false;load(track);
+  resumeTheme=!theme.paused;theme.pause();cv.style.opacity=0;$('#list').hidden=false;
 };
-$('#out').onclick=()=>{song.pause();$('#disc').hidden=true;cv.style.opacity=1;sign.k=1;sign.f=1;$('#end').hidden=false};
+$('#out').onclick=()=>{$('#disc').hidden=true;$('#list').hidden=false};
+$('#list').onclick=e=>e.stopPropagation();
+$('#lx').onclick=()=>{song.pause();if(resumeTheme)playTheme();$('#list').hidden=true;cv.style.opacity=1;sign.k=1;sign.f=1;$('#end').hidden=false};
 let toastTimer;
 function toast(t){const el=$('#toast');el.textContent=t;el.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.opacity=0,3000)}
 $('#share').onclick=async()=>{
