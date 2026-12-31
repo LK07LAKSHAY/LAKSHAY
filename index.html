@@ -404,7 +404,7 @@ async function lines(){
 }
 
 // ===== Theme song: a separate file kept next to this page =====
-const theme=new Audio(encodeURI('Happy New Year Instrumental - ABBAMP3_160K.mp3'));
+const theme=new Audio(encodeURI('Happy New Year (Instrumental) - ABBA(MP3_160K).mp3'));
 theme.preload='auto';
 const playTheme=()=>theme.play().catch(()=>{});
 theme.onerror=()=>toast('Theme song file not found');
