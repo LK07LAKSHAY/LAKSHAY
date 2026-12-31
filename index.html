@@ -25,7 +25,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
 #dots button{width:48px;height:48px;border:0;padding:0;background:none;color:#eef0ff;font-size:2rem;line-height:1;display:grid;place-items:center;cursor:pointer;opacity:.75}
 #dots button:active{transform:scale(.92)}
 #dots button:disabled{opacity:.2}
-#end{gap:28px!important;top:50%;bottom:auto;transform:translateY(-50%)}
+#end{gap:16px!important;top:50%;bottom:auto;transform:translateY(-50%)}
 #end button svg{display:block}
 #end button{width:48px;height:48px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:#eef0ff}
 #end button:active{transform:scale(.92)}
@@ -47,6 +47,15 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
 #space .m{position:static;width:auto;height:56px;margin:0;padding:0;justify-content:center;border:1px solid #ffd24a55;border-radius:14px;font-size:15px}
 #space .m::before{display:none}
 #card p{width:100%;border:1px solid #ffd24a33;border-radius:14px;padding:16px;margin-bottom:16px}
+#disc{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+#disc[hidden]{display:none}
+#cd{width:min(70vw,45vh,320px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#070a18 0 8%,#cfd8f5 8.5% 14%,#6f8fd8 14.5% 17%,transparent 17.5%),repeating-radial-gradient(circle,#fff0 0 3px,#0003 3px 4px),conic-gradient(from 0deg,#1c3f9e,#5b8cff,#1c3f9e,#a9c4ff,#1c3f9e,#4f7de8,#1c3f9e,#8fb2ff,#1c3f9e);box-shadow:0 0 40px #4f8cff66;animation:spin 1.6s linear infinite paused}
+#disc.playing #cd{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+#disc div{display:flex;gap:32px}
+#disc button{width:56px;height:56px;border:0;background:none;color:#eef0ff;font-size:1.8rem;cursor:pointer}
+#seek{width:min(80vw,320px);height:32px;accent-color:#5b8cff;touch-action:none;cursor:pointer}
+#name{font-size:1.2rem;padding:0 24px}
 @keyframes in{from{opacity:0;transform:scale(.85)}}
 #cal{position:fixed;inset:0}
 #cal[hidden]{display:none}
@@ -63,7 +72,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
 <canvas aria-hidden="true"></canvas>
 <div class="layer" id="line" aria-live="polite"></div>
 <template>
-<figure lang="en"><blockquote>Here are my learnings from 2026 that I wanted to share with you all.</blockquote></figure>
+<figure lang="en"><blockquote>Twelve months, a few lessons. Here’s what 2026 left me with.</blockquote></figure>
 <figure lang="hi"><blockquote>ज़िंदगी भर किया इंतज़ार,<br>होगा मेरे साथ भी कुछ चमत्कार।<br>पर ज़िंदगी का मेरी कुछ ना बना,<br>मैं खटखटाता रहा किस्मत मुझे करती रही मना।<br>पर चमत्कार हुआ तब, जादूगर जब मैं खुद बना।</blockquote></figure>
 <figure lang="hi"><blockquote>चिल्ला तू !<br>सपने बनाम ज़माना</blockquote></figure>
 <figure lang="en"><blockquote>“Do not disturb yourself by imagining your whole life at once.”</blockquote><figcaption>Marcus Aurelius</figcaption></figure>
@@ -79,9 +88,10 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
 </template>
 <button id="btn">Tap to begin</button>
 <div id="dots" hidden></div>
-<div id="end" hidden><button id="again" aria-label="Play again" title="Play again"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11C4.5 7 8 6 12 6s6 .5 8 2.5"/><path d="M17 3.5q1 3.500 3.5 5-3 .5-5 2.500"/><path d="M20 13c-.5 4-4 5-8 5s-6-.5-8-2.500"/><path d="M7 20.500q-1-3.500-3.500-5 3-.5 5-2.500"/></svg></button><button id="read" aria-label="All quotes" title="All quotes"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.500h4c1.500 0 6.500 5 6.500 7v7c0 4-2 5-7.500 5s-7.500-1-7.500-5v-9c0-4 1.500-5 4.500-5z"/><path d="M13 3c1 2-.5 6 1 6.500s4-.5 5 .5"/><path d="M8 12.500q2-1.500 4 0t4 0M8 16.500q2-1.500 4 0t4 0"/></svg></button><button id="calendar" aria-label="2027 calendar" title="2027 calendar"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10.5h18M8 15h.01M12 15h.01M16 15h.01"/></svg></button><button id="share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 10.500Q13 10 15.400 6.500M8.600 13.500Q13 14 15.400 17.500"/></svg></button></div>
+<div id="end" hidden><button id="again" aria-label="Play again" title="Play again"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11C4.5 7 8 6 12 6s6 .5 8 2.5"/><path d="M17 3.5q1 3.500 3.5 5-3 .5-5 2.500"/><path d="M20 13c-.5 4-4 5-8 5s-6-.5-8-2.500"/><path d="M7 20.500q-1-3.500-3.500-5 3-.5 5-2.500"/></svg></button><button id="read" aria-label="All quotes" title="All quotes"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.500h4c1.500 0 6.500 5 6.500 7v7c0 4-2 5-7.500 5s-7.500-1-7.500-5v-9c0-4 1.500-5 4.500-5z"/><path d="M13 3c1 2-.5 6 1 6.500s4-.5 5 .5"/><path d="M8 12.500q2-1.500 4 0t4 0M8 16.500q2-1.500 4 0t4 0"/></svg></button><button id="calendar" aria-label="2027 calendar" title="2027 calendar"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10.5h18M8 15h.01M12 15h.01M16 15h.01"/></svg></button><button id="music" aria-label="Music" title="Music"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 10.500Q13 10 15.400 6.500M8.600 13.500Q13 14 15.400 17.500"/></svg></button></div>
 <div id="space" hidden><button id="back" aria-label="Back" title="Back">✕</button><div id="card" hidden></div></div>
 <div id="cal" hidden><div id="months"></div><nav><button id="prev" aria-label="Previous month">‹</button><button id="shut" aria-label="Back">✕</button><button id="next" aria-label="Next month">›</button></nav></div>
+<div id="disc" hidden><div id="cd" aria-hidden="true"></div><p id="name" role="status"></p><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Song position"><div><button id="back1" aria-label="Previous track">⏮︎</button><button id="pp" aria-label="Play or pause">▶︎</button><button id="fwd1" aria-label="Next track">⏭︎</button></div><button id="out" aria-label="Back">✕</button></div>
 <div id="toast" role="status"></div>
 <script>
 const $=q=>document.querySelector(q),cv=$('canvas'),x=cv.getContext('2d');
@@ -358,10 +368,10 @@ async function lines(){
     q.innerHTML=q.innerHTML.split(/(<br>)| /).filter(Boolean).map(w=>w=='<br>'?w:`<span>${w}</span>`).join(' ');
     anim(box,[T(.4,0),T(1,1)],900/QS);
     const w=q.querySelectorAll('span');
-    w.forEach((e,i)=>anim(e,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],400/QS,(600+i*260)/QS));
+    const op=f===figs[0];w.forEach((e,k)=>op?anim(e,[{opacity:0,transform:'translateY(18px) scale(.9)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],1100/QS,(800+k*430)/QS):anim(e,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],400/QS,(600+k*260)/QS));
     const c=box.querySelector('figcaption');if(c)anim(c,[{opacity:0},{opacity:.7}],600/QS,(600+w.length*260)/QS);
     if(held)running().forEach(a=>a.pause());
-    await wait(1200+w.length*260+1500*SPD); // next line 1.5s after this one has appeared
+    await wait(1200+w.length*(op?430:260)+(op?600:0)+1500*SPD); // next line 1.5s after this one has appeared
     await anim(box,[T(1,1),T(.9,0)],600/QS);
     if(jump!=null){i=jump;jump=null}else i++;
   }
@@ -576,6 +586,36 @@ $('#calendar').onclick=()=>{
   $('#cal').hidden=false;cv.style.opacity=0;$('#months').scrollLeft=0;
 };
 $('#shut').onclick=()=>{$('#cal').hidden=true;cv.style.opacity=1;sign.k=1;sign.f=1;$('#end').hidden=false};
+// Music: 1.mp3 to 12.mp3, stored next to this page
+const TRACKS=12,song=new Audio();
+const SONGS=['Ambarsariya','Ae Ajnabi','Rangdaari','Bairan','Bolna Halke Halke','Dil Haara','Parwaaz','Itna Na Mujhse Tu Pyar Badha','Kal Chaudhvin Ki Raat','Maati','Main Singer Khandani','Tum Se Tum Tak'];
+let track=1;
+function load(n){
+  track=(n-1+TRACKS)%TRACKS+1;song.src=track+'.mp3';
+  $('#cd').style.filter='hue-rotate('+(track-1)*30+'deg)'; // a different colour per track
+  $('#name').textContent=track+'. '+SONGS[track-1];
+  $('#seek').style.accentColor='hsl('+(222+(track-1)*30)%360+',90%,65%)'; // slider matches the CD
+  song.play().catch(()=>{});
+}
+song.onplaying=()=>{$('#disc').classList.add('playing');$('#pp').textContent='⏸\uFE0E'};
+song.onpause=song.onwaiting=()=>{$('#disc').classList.remove('playing');$('#pp').textContent='▶\uFE0E'};
+song.onended=()=>load(track+1);
+song.onerror=()=>$('#disc').classList.remove('playing');
+// slide through the song
+const seek=$('#seek');
+song.ontimeupdate=()=>{if(song.duration)seek.value=song.currentTime/song.duration*1000};
+song.onemptied=()=>seek.value=0;
+seek.oninput=()=>{if(song.duration)song.currentTime=seek.value/1000*song.duration};
+$('#disc').onclick=e=>e.stopPropagation();
+$('#pp').onclick=()=>song.paused?song.play().catch(()=>{}):song.pause();
+$('#back1').onclick=()=>load(track-1);
+$('#fwd1').onclick=()=>load(track+1);
+$('#music').onclick=()=>{
+  $('#end').hidden=true;$('#toast').style.opacity=0;
+  sign.k=0;sign.f=0;form.t=0;greeting=false;warm.k=0;sky.a=1;target=.03;
+  stopBg();cv.style.opacity=0;$('#disc').hidden=false;load(track);
+};
+$('#out').onclick=()=>{song.pause();$('#disc').hidden=true;cv.style.opacity=1;sign.k=1;sign.f=1;$('#end').hidden=false};
 let toastTimer;
 function toast(t){const el=$('#toast');el.textContent=t;el.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.opacity=0,3000)}
 $('#share').onclick=async()=>{
